@@ -7,7 +7,7 @@ BASE="https://raw.githubusercontent.com/eseyran/altare-seed/main"
 cd /tmp
 rm -f p.00 p.01 p.02 p.03 p.04
 for i in 00 01 02 03 04; do
-  curl -fsSL "$BASE/seed/part.$i" -o "/tmp/p.$i" || { echo "FETCH_FAIL $i"; exit 1; }
+  curl -fsSL "$BASE/part.$i" -o "/tmp/p.$i" || { echo "FETCH_FAIL $i"; exit 1; }
 done
 cat /tmp/p.0[0-4] | base64 -d > /tmp/b.enc
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in /tmp/b.enc -out /tmp/b.tar.gz -pass pass:"$PASS" || { echo "DECRYPT_FAIL"; exit 1; }
